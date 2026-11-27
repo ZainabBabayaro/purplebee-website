@@ -73,7 +73,11 @@ export default function Hero() {
             {/* Main full-cake image — spans 7 cols, both rows */}
             <div className="col-span-7 row-span-2 overflow-hidden rounded-2xl shadow-[0_24px_50px_-20px_rgba(55,42,74,0.35)]">
               <picture>
-                <source srcSet="/images/hero/img-6550-2.webp" type="image/webp" />
+                <source
+                  srcSet="/images/hero/img-6550-2-400.webp 400w, /images/hero/img-6550-2-800.webp 800w, /images/hero/img-6550-2-1200.webp 1200w"
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  type="image/webp"
+                />
                 <img
                   src="/images/hero/img-6550-2.jpg"
                   alt="Three-tier wedding cake with crimson lace texture, hand-crafted sugar flowers in sage and burgundy, and gold leaf detail"
@@ -90,7 +94,11 @@ export default function Hero() {
             {/* Detail 1 — lace embossing on top tier */}
             <div className="col-span-5 row-span-1 overflow-hidden rounded-xl shadow-md">
               <picture>
-                <source srcSet="/images/hero/img-6565.webp" type="image/webp" />
+                <source
+                  srcSet="/images/hero/img-6565-400.webp 400w, /images/hero/img-6565-800.webp 800w, /images/hero/img-6565-1200.webp 1200w"
+                  sizes="(max-width: 768px) 42vw, 24vw"
+                  type="image/webp"
+                />
                 <img
                   src="/images/hero/img-6565.jpg"
                   alt="Close-up of ivory lace embossing on the top tier with crimson sugar flowers"
@@ -106,7 +114,11 @@ export default function Hero() {
             {/* Detail 2 — sugar flowers and lace collar */}
             <div className="col-span-5 row-span-1 overflow-hidden rounded-xl shadow-md">
               <picture>
-                <source srcSet="/images/hero/img-6564.webp" type="image/webp" />
+                <source
+                  srcSet="/images/hero/img-6564-400.webp 400w, /images/hero/img-6564-800.webp 800w, /images/hero/img-6564-1200.webp 1200w"
+                  sizes="(max-width: 768px) 42vw, 24vw"
+                  type="image/webp"
+                />
                 <img
                   src="/images/hero/img-6564.jpg"
                   alt="Hand-crafted sage and burgundy sugar flowers with delicate lace collar detail"

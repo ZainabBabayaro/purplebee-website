@@ -30,9 +30,10 @@ export default function Home() {
         <link
           rel="preload"
           as="image"
-          href="/images/hero/img-6550-2.webp"
+          href="/images/hero/img-6550-2-800.webp"
           type="image/webp"
-          imagesrcset="/images/hero/img-6550-2.webp"
+          imagesrcset="/images/hero/img-6550-2-400.webp 400w, /images/hero/img-6550-2-800.webp 800w, /images/hero/img-6550-2-1200.webp 1200w"
+          imagesizes="(max-width: 768px) 100vw, 58vw"
         />
       </Helmet>
       <SEO
