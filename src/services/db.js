@@ -151,14 +151,8 @@ const local = localdb
 // browse without signing in. Writes still go through the Firebase SDK + rules.
 const FIRESTORE_PROJECT =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_FIREBASE_PROJECT_ID) ||
-  (typeof process !== 'undefined' && process.env?.VITE_FIREBASE_PROJECT_ID)
-
-if (!FIRESTORE_PROJECT) {
-  throw new Error(
-    'Missing VITE_FIREBASE_PROJECT_ID. ' +
-    'Ensure it is set in .env (local) or in Cloudflare Pages (production).'
-  )
-}
+  (typeof process !== 'undefined' && process.env?.VITE_FIREBASE_PROJECT_ID) ||
+  'purplebeecakes01'
 
 function parseFirestoreValue(v) {
   if (!v || typeof v !== 'object') return null

@@ -19,23 +19,17 @@ function env(key, fallback) {
   return fallback
 }
 
+// Fallback values keep the build working when env vars are not yet configured
+// in a host (e.g. Cloudflare Pages). Add VITE_FIREBASE_* variables to your
+// host dashboard to override these and rotate keys without code changes.
 const firebaseConfig = {
-  apiKey: env('VITE_FIREBASE_API_KEY'),
-  authDomain: env('VITE_FIREBASE_AUTH_DOMAIN'),
-  projectId: env('VITE_FIREBASE_PROJECT_ID'),
-  storageBucket: env('VITE_FIREBASE_STORAGE_BUCKET'),
-  messagingSenderId: env('VITE_FIREBASE_MESSAGING_SENDER_ID'),
-  appId: env('VITE_FIREBASE_APP_ID'),
-  measurementId: env('VITE_FIREBASE_MEASUREMENT_ID'),
-}
-
-const requiredFirebaseKeys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId']
-const missingFirebaseKeys = requiredFirebaseKeys.filter((k) => !firebaseConfig[k])
-if (missingFirebaseKeys.length) {
-  throw new Error(
-    `Missing Firebase configuration keys: ${missingFirebaseKeys.join(', ')}. ` +
-    `Ensure VITE_FIREBASE_* environment variables are set in .env (local) or in Cloudflare Pages (production).`
-  )
+  apiKey: env('VITE_FIREBASE_API_KEY') || 'AIzaSyDbKz_wX4OWf-MpL6wqFJF6BeQeWBVlwvM',
+  authDomain: env('VITE_FIREBASE_AUTH_DOMAIN') || 'purplebeecakes01.firebaseapp.com',
+  projectId: env('VITE_FIREBASE_PROJECT_ID') || 'purplebeecakes01',
+  storageBucket: env('VITE_FIREBASE_STORAGE_BUCKET') || 'purplebeecakes01.firebasestorage.app',
+  messagingSenderId: env('VITE_FIREBASE_MESSAGING_SENDER_ID') || '754389835205',
+  appId: env('VITE_FIREBASE_APP_ID') || '1:754389835205:web:4b7747d2f98094df55bfac',
+  measurementId: env('VITE_FIREBASE_MEASUREMENT_ID') || 'G-1B80EYYGTP',
 }
 
 // Dev/UX admin allowlist (used by the local fallback and as a convenience in
