@@ -1,11 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 
 // ============================================================================
-// Reveal — gentle entrance animation via IntersectionObserver.
+// Reveal — gentle entrance animation via a shared IntersectionObserver.
 // ----------------------------------------------------------------------------
-// SSR-safe (no observers created during render) and respects reduced-motion
-// (the CSS already disables the transform; we also short-circuit to visible).
+// One observer instance is shared across all Reveal components to reduce the
+// main-thread cost of creating/disconnecting many observers on hydration.
+// SSR-safe (no observers created during render) and respects reduced-motion.
 // ============================================================================
+
+let sharedObserver = null
+let observedCount = 0
+
+function getSharedObserver(threshold) {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const cb = entry.target.__revealCallback
+          if (cb) cb(entry)
+        })
+      },
+      { threshold, rootMargin: '0px 0px -10% 0px' },
+    )
+  }
+  return sharedObserver
+}
 
 export default function Reveal({
   as: Tag = 'div',
@@ -33,22 +52,37 @@ export default function Reveal({
       return
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            if (once) observer.unobserve(entry.target)
-          } else if (!once) {
-            setVisible(false)
+    el.__revealCallback = (entry) => {
+      if (entry.isIntersecting) {
+        setVisible(true)
+        if (once) {
+          const observer = getSharedObserver(threshold)
+          observer.unobserve(el)
+          delete el.__revealCallback
+          observedCount -= 1
+          if (observedCount === 0 && sharedObserver) {
+            sharedObserver.disconnect()
+            sharedObserver = null
           }
-        })
-      },
-      { threshold, rootMargin: '0px 0px -10% 0px' },
-    )
+        }
+      } else if (!once) {
+        setVisible(false)
+      }
+    }
 
+    const observer = getSharedObserver(threshold)
     observer.observe(el)
-    return () => observer.disconnect()
+    observedCount += 1
+
+    return () => {
+      if (sharedObserver) sharedObserver.unobserve(el)
+      delete el.__revealCallback
+      observedCount -= 1
+      if (observedCount === 0 && sharedObserver) {
+        sharedObserver.disconnect()
+        sharedObserver = null
+      }
+    }
   }, [threshold, once])
 
   const style = delay ? { transitionDelay: `${delay}ms` } : undefined

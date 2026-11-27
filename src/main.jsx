@@ -6,8 +6,10 @@ import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import { loaderForPath } from './routes/pageLoaders.js'
-import './analytics-init.js'
 import './index.css'
+
+// Analytics setup is non-critical; load it after the page is interactive.
+import('./analytics-init.js')
 
 // Client entry. Prerendered pages hydrate the existing HTML (no flash); in dev,
 // where the root is empty, we mount fresh instead.

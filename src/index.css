@@ -117,13 +117,6 @@
     color: var(--color-plum-600);
   }
 
-  /* Thin gold rule */
-  .rule-gold {
-    height: 1px;
-    width: 2.5rem;
-    background: linear-gradient(90deg, var(--color-honey-500), transparent);
-  }
-
   /* Buttons */
   .btn {
     display: inline-flex;
@@ -213,7 +206,6 @@ html.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.8s var(--ease-soft), transform 0.8s var(--ease-soft);
-  will-change: opacity, transform;
 }
 html.js .reveal.is-visible {
   opacity: 1;
@@ -267,31 +259,3 @@ html.js .reveal.is-visible {
   scroll-margin-top: 7rem;
 }
 
-/* Subtle float for decorative imagery */
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.animate-floaty {
-  animation: floaty 7s ease-in-out infinite;
-}
-
-/* Hero full-bleed sliding background.
-   The track is wider than the viewport; a slow ease-in-out alternate pan
-   reveals more of the panoramic scene. Purely decorative. */
-@keyframes hero-pan {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-28.57%); }
-}
-.hero-bg-track {
-  will-change: transform;
-  animation: hero-pan 30s ease-in-out infinite alternate;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg-track {
-    animation: none;
-  }
-  .animate-floaty {
-    animation: none;
-  }
-}
