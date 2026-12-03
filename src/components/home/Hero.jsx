@@ -67,10 +67,13 @@ export default function Hero() {
         </div>
 
         {/* ── Image mosaic ── */}
-        <Reveal delay={160} className="order-1 md:order-2 md:col-span-7">
+        {/* No Reveal wrapper here — the LCP image must be visible immediately.
+            Reveal wraps would set opacity:0 until JS hydration completes,
+            causing the 2,080ms element render delay measured by Lighthouse. */}
+        <div className="order-1 md:order-2 md:col-span-7">
           <div className="grid grid-cols-12 grid-rows-2 gap-3 md:gap-4">
 
-            {/* Main full-cake image — spans 7 cols, both rows */}
+            {/* Main full-cake image — LCP element, must paint immediately */}
             <div className="col-span-7 row-span-2 overflow-hidden rounded-2xl shadow-[0_24px_50px_-20px_rgba(55,42,74,0.35)]">
               <picture>
                 <source
@@ -83,10 +86,11 @@ export default function Hero() {
                   alt="Three-tier wedding cake with crimson lace texture, hand-crafted sugar flowers in sage and burgundy, and gold leaf detail"
                   width={880}
                   height={1120}
-                  fetchpriority="high"
+                  fetchPriority="high"
                   loading="eager"
-                  decoding="async"
+                  decoding="sync"
                   className="h-full w-full object-cover"
+                  style={{ willChange: 'auto' }}
                 />
               </picture>
             </div>
@@ -132,7 +136,7 @@ export default function Hero() {
             </div>
 
           </div>
-        </Reveal>
+        </div>
 
       </div>
     </section>
