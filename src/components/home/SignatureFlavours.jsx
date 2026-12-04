@@ -40,20 +40,41 @@ const flavours = [
 ]
 
 function FlavorCard({ flavour, index }) {
+  // Build srcset from slug-based naming convention
+  const srcSet400 = flavour.image?.replace('.webp', '-400.webp')
+  const srcSet800 = flavour.image?.replace('.webp', '-800.webp')
+
   return (
     <Reveal delay={index * 100}>
       <article className="group flex flex-col rounded-3xl overflow-hidden border border-line bg-ivory transition-shadow duration-500 hover:shadow-[0_24px_60px_-20px_rgba(55,42,74,0.18)]">
 
-        {/* Image */}
+        {/* Image — responsive srcset: card renders at ~380px mobile, ~400px desktop in 3-col */}
         <div className="relative overflow-hidden bg-cream" style={{ aspectRatio: '4 / 3' }}>
-          <OptimizedImage
-            src={flavour.image}
-            seed={`flavour-${flavour.slug}`}
-            paletteKey={flavour.paletteKey}
-            alt={flavour.label}
-            aspect="4 / 3"
-            imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-          />
+          {flavour.image ? (
+            <picture>
+              <source
+                srcSet={`${srcSet400} 400w, ${srcSet800} 800w, ${flavour.image} 1200w`}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 380px"
+                type="image/webp"
+              />
+              <img
+                src={flavour.image}
+                alt={flavour.label}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
+            </picture>
+          ) : (
+            <OptimizedImage
+              src={flavour.image}
+              seed={`flavour-${flavour.slug}`}
+              paletteKey={flavour.paletteKey}
+              alt={flavour.label}
+              aspect="4 / 3"
+              imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            />
+          )}
           {/* Gradient overlay for name readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
         </div>

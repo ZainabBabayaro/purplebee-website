@@ -160,14 +160,23 @@ export default function CollectionDetail() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <Reveal>
               <div className="overflow-hidden rounded-2xl">
-                <OptimizedImage
-                  src={collection.bannerImage}
-                  alt={`${collection.name} collection`}
-                  aspect="16 / 9"
-                  width={1280}
-                  height={720}
-                  className="w-full"
-                />
+                {/* Responsive banner: 16:9, max 1280px wide. Use -1280 and -640 variants */}
+                <picture>
+                  <source
+                    srcSet={`${collection.bannerImage.replace('.webp', '-640.webp')} 640w, ${collection.bannerImage.replace('.webp', '-1280.webp')} 1280w`}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) calc(100vw - 4rem), 1280px"
+                    type="image/webp"
+                  />
+                  <img
+                    src={collection.bannerImage}
+                    alt={`${collection.name} collection`}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto object-cover rounded-2xl"
+                  />
+                </picture>
               </div>
             </Reveal>
           </div>

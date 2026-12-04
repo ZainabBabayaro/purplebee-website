@@ -36,16 +36,34 @@ export default function Collections() {
                 <Reveal key={c.slug} delay={(i % 2) * 100}>
                   <Link to={`/collections/${c.slug}/`} className="group block">
                     <div className="relative overflow-hidden rounded-2xl">
-                      <OptimizedImage
-                        src={c.bannerImage}
-                        seed={`collection-${c.slug}`}
-                        paletteKey={c.paletteKey}
-                        alt={`${c.name} collection — ${c.subtitle}, design direction illustration`}
-                        aspect="16 / 11"
-                        width={640}
-                        height={440}
-                        className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
+                      {c.bannerImage ? (
+                        <picture>
+                          <source
+                            srcSet={`${c.bannerImage.replace('.webp', '-640.webp')} 640w, ${c.bannerImage.replace('.webp', '-1280.webp')} 1280w`}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                            type="image/webp"
+                          />
+                          <img
+                            src={c.bannerImage}
+                            alt={`${c.name} collection — ${c.subtitle}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                            style={{ aspectRatio: '16 / 11' }}
+                          />
+                        </picture>
+                      ) : (
+                        <OptimizedImage
+                          src={c.bannerImage}
+                          seed={`collection-${c.slug}`}
+                          paletteKey={c.paletteKey}
+                          alt={`${c.name} collection — ${c.subtitle}, design direction illustration`}
+                          aspect="16 / 11"
+                          width={640}
+                          height={440}
+                          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                      )}
                       <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-ivory/90 text-plum-700 opacity-0 transition-all duration-500 group-hover:opacity-100">
                         <ArrowUpRight size={20} strokeWidth={1.6} />
                       </span>
