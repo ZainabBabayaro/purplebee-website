@@ -7,23 +7,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#6a4e8f" />
 
-    <!-- Preconnect only to origins needed for the initial viewport -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
-    <!-- Preload font CSS to eliminate render-blocking penalty on font stylesheet -->
     <link
       rel="preload"
       as="style"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
     />
-    <!--
-      Fonts load non-blocking via print media trick.
-      The onload switches it to 'all' after the CSS arrives so it never
-      delays First Contentful Paint. The <noscript> fallback handles no-JS.
-      Reduced to only the weights actually used (300 removed, fewer variants).
-    -->
     <link
       rel="stylesheet"
       media="print"
@@ -37,37 +29,43 @@
       />
     </noscript>
 
+    <!-- Meta Pixel script — must stay in <head> per Facebook's instructions.
+         The <noscript> fallback is in <body> below (Vite requires this split). -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '3826057434230264');
+      fbq('track', 'PageView');
+    </script>
+
     <title>Purple Bee Cakes — Bespoke Cake Design Studio</title>
     <meta
       name="description"
       content="Purple Bee Cakes is a cake design studio crafting bespoke celebration and wedding cakes. Thoughtfully designed, beautifully made, for the moments that matter."
     />
-    <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '3826057434230264');
-fbq('track', 'PageView');
-</script>
-
-<!-- End Meta Pixel Code -->
     <!--app-head-->
   </head>
-  
-  <body>
-    <!--  Meta Pixel Code (nonscript) -->
-    <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=3826057434230264&ev=PageView&noscript=1"
-/></noscript>
-    <!-- End Meta Pixel Code (nonscript) -->
 
-    <!-- Google Tag Manager (noscript) — required for environments without JS. -->
+  <body>
+    <!-- Meta Pixel noscript fallback — must be in <body> for Vite compatibility.
+         Pixel tracking is unaffected; this is only the no-JS fallback image. -->
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=3826057434230264&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+
+    <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-MXZ9TX4K"
@@ -77,8 +75,10 @@ src="https://www.facebook.com/tr?id=3826057434230264&ev=PageView&noscript=1"
         title="Google Tag Manager"
       ></iframe>
     </noscript>
+
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
+
     <!-- GTM loads after the page is interactive so it doesn't compete with LCP. -->
     <script>
       window.dataLayer = window.dataLayer || [];
