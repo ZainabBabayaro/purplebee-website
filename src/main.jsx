@@ -8,8 +8,16 @@ import { CartProvider } from './context/CartContext.jsx'
 import { loaderForPath } from './routes/pageLoaders.js'
 import './index.css'
 
-// Analytics setup is non-critical; load it after the page is interactive.
-import('./analytics-init.js')
+// Analytics setup is non-critical. Defer until the browser is idle so it
+// never competes with hydration or LCP.
+if (typeof window !== 'undefined') {
+  const loadAnalytics = () => import('./analytics-init.js')
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadAnalytics, { timeout: 4000 })
+  } else {
+    window.addEventListener('load', loadAnalytics, { once: true })
+  }
+}
 
 // Client entry. Prerendered pages hydrate the existing HTML (no flash); in dev,
 // where the root is empty, we mount fresh instead.
